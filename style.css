@@ -80,7 +80,7 @@ nav ul li a:hover::after {
 }
 /* -------------------about-------------------- */
 #about {
-  padding: 80px 0;
+  padding: 30px 0;
   color: #ababab;
 }
 .row {
@@ -93,15 +93,11 @@ nav ul li a:hover::after {
 }
 .about-col-1 img {
   width: 100%;
-  border-radius: 15px;
+  /* border-radius: 15px; */
+  border-radius: 50%;
 }
 .about-col-2 {
   flex-basis: 60%;
-}
-.sub-title {
-  font-size: 60px;
-  font-weight: 600;
-  color: #fff;
 }
 .sub-title {
   font-size: 60px;
@@ -185,9 +181,13 @@ nav ul li a:hover::after {
   background: #ff004f;
   transform: translateY(-10px);
 }
+.my-heading {
+  display: flex;
+  justify-content: center;
+}
 /* -----------project-------------- */
 #project {
-  padding: 50px 0;
+  padding: 30px 0;
 }
 .work-list {
   display: grid;
@@ -260,9 +260,27 @@ nav ul li a:hover::after {
 .btn:hover {
   background: #ff004f;
 }
+.icon-logo {
+  margin-right:3px;
+}
 /* --------------------Contact------------------- */
+#contact .container {
+  padding:40px 8%;
+}
+
+/* #contact {
+  padding-bottom:40px;
+} */
+
+#contact .row{
+  display:flex;
+  justify-content: space-evenly;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
 .contact-left {
-  flex-basis: 35%;
+  flex-basis: 26%;
 }
 .contact-right {
   flex-basis: 60%;
@@ -326,6 +344,142 @@ form .btn2 {
 .copyright i {
   color: #ff004f;
 }
+/* ------------AI Assistance icon---------------------------- */
+/* Floating chat button */
+#floating-chat-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #00ffff;
+  color: #222;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  transition: box-shadow 0.2s;
+}
+#floating-chat-btn:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+#floating-chat-btn i {
+  font-size: 24px;
+}
+
+/* Chat box styling */
+#chat-box {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 320px;
+  background: #262626;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  padding: 20px;
+  z-index: 1000;
+}
+#chat-box input, #chat-box button {
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 6px;
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+}
+#chat-box button {
+  background: #00ffff;
+  color: #222;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+#chat-box #messages {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+#messages div {
+  margin-bottom:12px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:#333;
+  word-break:break-word;
+}
+
+#messages div b {
+  margin-right:6px;
+  color:#00ffff;
+}
+
+#chat-close-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #00ffff;
+  color: #222;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1101;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  font-size: 28px;
+  transition: box-shadow 0.2s;
+}
+#chat-close-btn:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  background: #00e6e6;
+  transform: transform 0.3s;
+}
+
+.contact-form-box {
+  background: #222; /* Change to any color you like */
+  padding: 10px 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  /* margin-top: 20px; */
+}
+
+.contact-form-box form input,
+.contact-form-box form textarea {
+  background: #333; /* Slightly lighter for fields */
+}
+.chat-header {
+  width: 100%;
+  background: #222;
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 12px 0 12px 16px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #333;
+}
+.chat-header i {
+  color: #00ffff;
+  font-size: 20px;
+}
+
+/* Optional: Make the form box responsive */
+@media only screen and (max-width: 600px) {
+  .contact-form-box {
+    padding: 18px 10px;
+  }
+}
+
+
 /* ------------------------Css for small screen------------------------------*/
 nav .fa-solid {
   display: none;
@@ -396,3 +550,4 @@ nav .fa-solid {
   margin-top: -40px;
   display: block;
 }
+

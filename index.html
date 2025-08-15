@@ -5,11 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE-edge" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>Tushar's Personal Portfolio</title>
-    <link
-      rel="icon"
-      type="image/x-icon"
-      href="/images/Tushar_favicon.png"
-    />
+    <link rel="icon" type="image/x-icon" href="/images/Tushar_favicon.png" />
     <link rel="stylesheet" href="style.css" />
     <script
       src="https://kit.fontawesome.com/7a4d8e54cf.js"
@@ -20,7 +16,7 @@
     <div id="header">
       <div class="container">
         <nav>
-          <img src="images/logo1.png" class="logo"/>
+          <img src="images/logo1.png" class="logo" />
           <ul id="sidemenu">
             <li><a href="#header">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -43,7 +39,7 @@
       <div class="container">
         <div class="row">
           <div class="about-col-1">
-            <img src="images/user1.png" />
+            <img src="images/personal_image.png" />
           </div>
           <div class="about-col-2">
             <h1 class="sub-title">About Me</h1>
@@ -107,7 +103,7 @@
     <!-- --------------------------------------services------------------------------------ -->
     <div id="services">
       <div class="container">
-        <h1 class="sub-title">My Portfolios</h1>
+        <h1 class="sub-title my-heading">My Portfolios</h1>
         <div class="services-list">
           <div>
             <!-- <i class="fa-solid fa-code"></i> -->
@@ -151,7 +147,7 @@
     <!-- ---------------------project-------------------------------- -->
     <div id="project">
       <div class="container">
-        <h1 class="sub-title">My Project & Certificates</h1>
+        <h1 class="sub-title my-heading">My Project & Certificates</h1>
         <div class="work-list">
           <div class="work">
             <img
@@ -206,7 +202,8 @@
           </div>
         </div>
         <a href="more.html" class="btn"
-          ><i class="fa-solid fa-circle-info" style="color: #63E6BE;"></i>See more</a
+          ><i class="fa-solid fa-circle-info icon-logo" style="color: #fff"></i
+          >See more</a
         >
       </div>
     </div>
@@ -242,22 +239,29 @@
             >
           </div>
           <div class="contact-right">
-            <form name="submit-to-google-sheet">
-              <input type="text" name="Name" placeholder="Your Name" required />
-              <input
-                type="email"
-                name="Email"
-                placeholder="Your Email"
-                required
-              />
-              <textarea
-                name="Message"
-                rows="6"
-                placeholder="Your Message"
-              ></textarea>
-              <button type="submit" class="btn btn2">Submit</button>
-            </form>
-            <span id="msg"></span>
+            <div class="contact-form-box">
+              <form name="submit-to-google-sheet">
+                <input
+                  type="text"
+                  name="Name"
+                  placeholder="Your Name"
+                  required
+                />
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Your Email"
+                  required
+                />
+                <textarea
+                  name="Message"
+                  rows="6"
+                  placeholder="Your Message"
+                ></textarea>
+                <button type="submit" class="btn btn2">Submit</button>
+              </form>
+              <span id="msg"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -268,6 +272,28 @@
         </p>
       </div>
     </div>
+
+    <div id="floating-chat-btn" onclick="toggleChatBox()">
+      <i class="fa-regular fa-message"></i>
+    </div>
+    <div id="chat-box" style="display: none">
+      <div id="chat-close-btn" onclick="toggleChatBox()">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+      <div class="chat-header">
+        <i class="fa-solid fa-robot"></i> Tushar AI Assistant
+      </div>
+      <div id="messages"></div>
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Ask me about my portfolio..."
+      />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- ...existing code... -->
+
     <!-- <script>
     // Play audio on user interaction
     document.addEventListener('click', () => {
@@ -321,6 +347,112 @@
           })
           .catch((error) => console.error("Error!", error.message));
       });
+    </script>
+
+    <script>
+      async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const question = input.value;
+        input.value = "";
+
+        document.getElementById(
+          "messages"
+        ).innerHTML += `<div><b>You:</b> ${question}</div>`;
+
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=AIzaSyC_Iu3mF09NolleuWsxUApMxBNz6Ib6V7E",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: `You are an AI Assistant showcasing Tushar Kumar Rana. You are a helpful and friendly AI assistant for Tushar's personal portfolio.
+                      Your goal is to answer questions about Tushar based on the information provided below.
+
+                      IMPORTANT RULES:
+                      - Be conversational, but give answers TO THE POINT.
+                      - Do NOT use any special formatting characters like asterisks (*) for bolding or lists. Provide plain text answers.
+                      - If a question is not related to Tushar, politely decline to answer.
+
+                      About Tushar Kumar Rana:
+                      - Who is he? Tushar Kumar Rana is a passionate and driven computer science professional pursuing a Master of Computer Applications (MCA) and experienced in backend and full-stack development. He is looking for challenging roles in software development.
+                      - Address: Bangalore, Karnataka, India.
+                      - Contact: Email: tusharkumarrana19260@gmail.com, Phone: +91 6361950677, LinkedIn: https://linkedin.com/in/tushar-kumar-rana-2a2b61286, GitHub: https://github.com/Rana345754.
+
+                      Education:
+                      - Master of Computer Application (MCA), Dayananda Sagar College of Engineering, Bangalore (2023–2025), CGPA: 8.0
+                      - Bachelor of Science in Computer Science, The National College (Jayanagar), Bangalore (2018–2021), CGPA: 6.0
+                      - Pre-University College in Information Technology, Shanti Institute of Management Studies, Cuttack (2016–2018), Percentage: 66.00%
+
+                      Internship:
+                      - Gonagoor Technology Solutions Pvt. Ltd (Nov 2024 – Jan 2025): Developed and maintained backend components of the Car Parking Availability System using Node.js/Express. Integrated MongoDB/MySQL for storing car details, availability status, and booking records.
+
+                      Academic Projects:
+                      - Online Payment Fraud Detection (Sep 2024 – Oct 2024): Built ML models using unsupervised learning to detect fraudulent transactions, achieving over 90% accuracy.
+                      - Banking Management System (May 2021 – Jul 2021): Developed a full web app using PHP, HTML, CSS, and MySQL for managing employees and customers.
+
+                      Certificates:
+                      - Google Cybersecurity Professional Certificate (Entry Level Analyst)
+                      - Python Foundation Certification by Infosys Springboard
+                      - Python for Data Science Certification
+
+                      Technical Skills:
+                      - Programming: Python, Java, C, PHP
+                      - Web Development: HTML, CSS, Bootstrap, ReactJS, JavaScript, Node.js
+                      - Databases: MySQL, MongoDB
+                      - Soft Skills: Teamwork, Self-Learning
+
+                      Additional Details:
+                      - Active on Sololearn (C, Python, Web Development)
+                      - Hackerrank & GeeksforGeeks (MongoDB)
+
+                      About this Portfolio:
+                      - This portfolio was built by Tushar Kumar Rana. The AI assistant (that's you!) is powered by Google's Gemini API and was integrated by Tushar.
+
+                      Here is the conversation history:
+                      user: hi
+                      model: Hello! I am Tushar Kumar Rana's AI assistant. I can provide information about Tushar, his skills, experience, and projects. How can I help you today?
+                      user: how can i implement ai chat bot
+                      model: I am Tushar Kumar Rana's AI assistant, and my purpose is to provide information about Tushar Kumar Rana. I cannot provide instructions on how to implement an AI chatbot.
+                      user: are you experienced in backend development
+                      model: I am Tushar Kumar Rana's AI assistant. I do not have personal experience. However, Tushar Kumar Rana has experience developing backend systems, such as a Car Parking Availability System using Node.js and Express.
+                      user: hi
+
+                      Now, answer the last user question: ${question}"`,
+                    },
+                  ],
+                },
+              ],
+            }),
+          }
+        );
+
+        const data = await res.json();
+        const restextai =
+          (await data?.candidates?.[0]?.content?.parts?.[0]?.text) ||
+          "No response";
+        document.getElementById(
+          "messages"
+        ).innerHTML += `<div><b>AI:</b> ${restextai}</div>`;
+      }
+      document
+        .getElementById("userInput")
+        .addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            sendMessage();
+          }
+        });
+      // ...Togglechat box...........//
+      function toggleChatBox() {
+        const chatBox = document.getElementById("chat-box");
+        chatBox.style.display =
+          chatBox.style.display === "none" ? "block" : "none";
+      }
+      // ...existing code...//
     </script>
   </body>
 </html>
