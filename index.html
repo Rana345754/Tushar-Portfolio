@@ -360,7 +360,7 @@
         ).innerHTML += `<div><b>You:</b> ${question}</div>`;
 
         const res = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=AIzaSyC_Iu3mF09NolleuWsxUApMxBNz6Ib6V7E",
+          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=AIzaSyBVEZiwN_U_8W3D4ZIGP2-8p2p_r5eGCNA",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -430,10 +430,20 @@
           }
         );
 
-        const data = await res.json();
-        const restextai =
-          (await data?.candidates?.[0]?.content?.parts?.[0]?.text) ||
-          "No response";
+      const data = await res.json();
+      console.log("API Response:", data);
+
+      let restextai = "No response from AI.";
+
+      if (data?.candidates?.length > 0) {
+        restextai = data.candidates[0].content.parts[0].text;
+      } 
+      else if (data?.error) {
+        restextai = "Error: " + data.error.message;
+      } 
+      else {
+        restextai = "AI could not generate a reply.";
+      }
         document.getElementById(
           "messages"
         ).innerHTML += `<div><b>AI:</b> ${restextai}</div>`;
